@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>نقطة نظام | Nuqtat Nizam</title>
+<style>
+:root{--bg:#0b0b0d;--panel:#171719;--panel2:#202023;--gold:#d7b56d;--red:#c83232;--muted:#a7a7ad;--white:#f5f2eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+header{padding:22px 18px 18px;background:linear-gradient(135deg,#1b1915,#0d0d0f 70%);border-bottom:1px solid #393027;position:sticky;top:0;z-index:3}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:25px;font-weight:800}.brand h1{font-size:20px;margin:0}.brand small{color:var(--muted);letter-spacing:.4px}
+nav{display:flex;gap:8px;overflow:auto;padding:13px 0 0;scrollbar-width:none}nav button{white-space:nowrap;border:1px solid #39393d;background:#171719;color:#ddd;border-radius:22px;padding:9px 14px;font-size:13px}nav button.active{background:var(--gold);color:#17130b;border-color:var(--gold);font-weight:700}
+main{max-width:760px;margin:auto;padding:18px 15px 95px}.hero{border:1px solid #423722;border-radius:20px;padding:22px;background:radial-gradient(circle at 15% 10%,#49371b 0,#211b13 35%,#171719 75%);margin-bottom:18px}.eyebrow{color:var(--gold);font-size:12px;font-weight:700}.hero h2{font-size:25px;line-height:1.5;margin:8px 0}.hero p{color:#d0c9bb;line-height:1.8;margin:0 0 16px}.btn{border:0;border-radius:12px;padding:12px 17px;background:var(--red);color:white;font-weight:700;font-size:14px}.btn.gold{background:var(--gold);color:#17130b}.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}.section-title h3{font-size:17px;margin:0}.section-title span{font-size:12px;color:var(--muted)}
+.live{border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid #303034}.screen{min-height:185px;background:linear-gradient(135deg,#24201a,#101013);display:grid;place-items:center;text-align:center;padding:20px;position:relative}.live-tag{position:absolute;top:13px;right:13px;background:#b92727;color:#fff;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:800}.play{width:58px;height:58px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:25px;margin:auto auto 10px}.screen strong{display:block}.screen small{color:var(--muted)}.live-info{padding:15px}.live-info p{color:var(--muted);font-size:13px;line-height:1.7}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:var(--panel);border:1px solid #303034;border-radius:15px;padding:15px;min-height:116px}.card .ico{font-size:22px}.card b{display:block;margin:8px 0 4px}.card small{color:var(--muted);line-height:1.6}.news{display:grid;gap:10px}.news article{background:var(--panel);border:1px solid #303034;border-radius:14px;padding:14px}.news h4{margin:0 0 7px;font-size:15px}.news p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}.page{display:none}.page.active{display:block}.footer{position:fixed;bottom:0;left:0;right:0;background:#111113ed;border-top:1px solid #303034;display:flex;justify-content:space-around;padding:11px 5px calc(11px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}.footer button{background:none;border:0;color:#aaa;font-size:11px;display:grid;gap:4px;justify-items:center}.footer button.active{color:var(--gold)}.footer i{font-style:normal;font-size:19px}.notice{margin-top:16px;color:#85858b;font-size:11px;line-height:1.7;text-align:center}
+@media(min-width:600px){main{padding-top:25px}.hero{padding:30px}.hero h2{font-size:30px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark">ن</div><div><h1>نقطة نظام</h1><small>NUQTAT NIZAM · منصة للحوار والمعرفة</small></div></div>
+ <nav id="tabs"><button class="active" data-page="home">الرئيسية</button><button data-page="live">البث المباشر</button><button data-page="programs">البرامج</button><button data-page="news">الأخبار والمقالات</button><button data-page="account">حسابي</button></nav>
+</header>
+<main>
+<section class="page active" id="home">
+ <div class="hero"><div class="eyebrow">منصة إعلامية مستقلة</div><h2>مساحة للحوار…<br>ومسار نحو الحقيقة.</h2><p>نلتقي هنا لنتحاور، نطرح الأسئلة، ونتبادل الأفكار في السياسة والثقافة والدين والتاريخ.</p><button class="btn gold" onclick="showPage('live')">استكشف البث المباشر</button></div>
+ <div class="section-title"><h3>البث الآن</h3><span>نافذة البث التجريبية</span></div>
+ <div class="live"><div class="screen"><span class="live-tag">● مباشر تجريبي</span><div><div class="play">▶</div><strong>استوديو نقطة نظام</strong><small>سيظهر البث المباشر هنا عند ربط خدمة البث</small></div></div><div class="live-info"><b>منصة نقطة نظام | Nuqtat Nizam</b><p>مساحة مفتوحة للنقاش والحوار وتعدد وجهات النظر.</p><button class="btn" onclick="showPage('live')">الدخول إلى صفحة البث</button></div></div>
+ <div class="section-title"><h3>أقسام المنصة</h3><span>اكتشف المحتوى</span></div><div class="cards">
+ <div class="card" onclick="showPage('programs')"><div class="ico">🎙️</div><b>البرامج والحوارات</b><small>لقاءات ونقاشات متنوعة</small></div>
+ <div class="card" onclick="showPage('news')"><div class="ico">📰</div><b>أخبار ومقالات</b><small>قراءات وموضوعات فكرية</small></div>
+ <div class="card"><div class="ico">💬</div><b>شارك في الحوار</b><small>اطلب الانضمام إلى النقاش</small></div>
+ <div class="card"><div class="ico">📡</div><b>البث المباشر</b><small>تابع اللقاءات عند انطلاقها</small></div>
+ </div>
+</section>
+<section class="page" id="live"><div class="section-title"><h3>البث المباشر</h3><span>استوديو المنصة</span></div><div class="live"><div class="screen"><span class="live-tag">● غير متصل</span><div><div class="play">▶</div><strong>لا يوجد بث نشط حالياً</strong><small>ستظهر اللقاءات المباشرة في هذه المساحة</small></div></div><div class="live-info"><p>يمكن للجميع مشاهدة البث. يتطلب التعليق أو طلب المشاركة تسجيل الدخول عند تفعيل الحسابات.</p><button class="btn" onclick="alert('سيتم تفعيل طلبات المشاركة عند ربط نظام الحسابات والبث.')">طلب الانضمام للحوار</button></div></div></section>
+<section class="page" id="programs"><div class="section-title"><h3>البرامج والحوارات</h3><span>قريباً</span></div><div class="cards"><div class="card"><div class="ico">🎤</div><b>نقطة حوار</b><small>حوارات مفتوحة حول القضايا الراهنة</small></div><div class="card"><div class="ico">📚</div><b>ثقافة وفكر</b><small>مساحات للمعرفة وتبادل الأفكار</small></div><div class="card"><div class="ico">🌍</div><b>سياسة</b><small>قراءة وتحليل للشأن العام</small></div><div class="card"><div class="ico">🕰️</div><b>دين وتاريخ</b><small>نقاشات وبحوث تاريخية وفكرية</small></div></div></section>
+<section class="page" id="news"><div class="section-title"><h3>الأخبار والمقالات</h3><span>نماذج أولية</span></div><div class="news"><article><h4>مرحباً بكم في نقطة نظام</h4><p>هذه مساحة مخصصة للأخبار والمقالات والمواد التحريرية التي ستنشرها المنصة.</p></article><article><h4>ثقافة الحوار وتعدد الآراء</h4><p>نؤمن بأهمية النقاش المسؤول واحترام اختلاف وجهات النظر.</p></article></div></section>
+<section class="page" id="account"><div class="section-title"><h3>حسابي</h3><span>الحسابات قيد التطوير</span></div><div class="card"><div class="ico">👤</div><b>مرحباً بك في نقطة نظام</b><small>سيتم تفعيل إنشاء الحساب وتسجيل الدخول بالبريد والهاتف وGoogle وApple في مرحلة لاحقة.</small></div></section>
+<p class="notice">نسخة واجهة أولية تجريبية — لا تتضمن حالياً بثاً حقيقياً أو حسابات أو تخزيناً للبيانات.</p>
+</main>
+<div class="footer"><button class="active" data-page="home"><i>⌂</i>الرئيسية</button><button data-page="live"><i>◉</i>البث</button><button data-page="programs"><i>▤</i>البرامج</button><button data-page="news"><i>▧</i>الأخبار</button><button data-page="account"><i>♙</i>حسابي</button></div>
+<script>
+function showPage(name){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===name));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(x=>x.addEventListener('click',()=>showPage(x.dataset.page)));
+</script>
+</body>
+</html>
