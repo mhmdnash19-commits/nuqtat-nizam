@@ -5,7 +5,7 @@
 <section id="home" hidden><div class="panel hero"><h2>مساحة للحوار… ومسار نحو الحقيقة</h2><p>منصة حوارية متعددة الموضوعات تعنى بالإنسان وقضاياه.</p><button class="primary" data-go="live">انتقل إلى البث</button></div><h3>أقسام المنصة</h3><div class="grid" id="categories"></div></section>
 <section id="programs" hidden><h2>البرامج والحوارات</h2><div id="filters" class="row"></div><div id="programlist"></div></section>
 <section id="news" hidden><h2>الأخبار والمقالات</h2><div class="panel"><h3>مرحباً بكم في نقطة نظام</h3><p>هذه مساحة مخصصة للمحتوى التحريري القادم. لا توجد أخبار منشورة من خادم بعد.</p></div></section>
-<section id="account" hidden><h2>حسابي</h2><div class="panel"><h3>انضم إلى مجتمعنا</h3><p>تسجيل دخول الإدارة بالبريد الإلكتروني وكلمة المرور.</p><form id="admin-login"><label for="admin-email">البريد الإلكتروني</label><input id="admin-email" type="email" autocomplete="username" required><label for="admin-password">كلمة المرور</label><input id="admin-password" type="password" autocomplete="current-password" required><button class="primary" id="login-btn" disabled>تسجيل الدخول</button></form><p id="auth-msg" role="status" class="notice">جارٍ الاتصال بخدمة الحسابات…</p><button id="logout" hidden>تسجيل الخروج</button><div id="admin-panel" hidden><h3 class="gold">لوحة إدارة البث</h3><form id="broadcast-form"><label for="video-input">معرّف فيديو YouTube</label><input id="video-input" required pattern="[A-Za-z0-9_-]{11}" maxlength="11" dir="ltr"><label for="live-input">حالة الإعلان</label><select id="live-input" style="width:100%;padding:12px;margin:8px 0;background:#101014;color:white;border:1px solid #777;border-radius:10px"><option value="false">تسجيل سابق / إنهاء الإعلان</option><option value="true">إعلان البث</option></select><button class="primary" id="save-broadcast" disabled>حفظ إعدادات البث</button></form><p id="save-msg" role="status" class="notice"></p><p class="notice">الإعلان لا يبدأ بثاً فعلياً على YouTube. ابدأ البث من مصدره أولاً.</p></div></div><div class="panel"><h3>تثبيت المنصة</h3><button id="install" class="primary" hidden>تثبيت التطبيق</button><p id="installhelp">من قائمة المتصفح اختر إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق إن كان متاحاً.</p></div></section><p class="notice">V3.4 · إدارة البث عبر Firebase — حسابات الجمهور والحوارات الجماعية غير مفعلة بعد.</p></main><nav aria-label="التنقل الرئيسي"><button data-go="home"><span>⌂</span>الرئيسية</button><button data-go="live" aria-current="page"><span>◉</span>البث</button><button data-go="programs"><span>▤</span>البرامج</button><button data-go="news"><span>▧</span>الأخبار</button><button data-go="account"><span>♙</span>حسابي</button></nav><script>
+<section id="account" hidden><h2>حسابي</h2><div class="panel"><h3>انضم إلى مجتمعنا</h3><p>تسجيل دخول الإدارة بالبريد الإلكتروني وكلمة المرور.</p><form id="admin-login" onsubmit="return false"><label for="admin-email">البريد الإلكتروني</label><input id="admin-email" type="email" autocomplete="username" required><label for="admin-password">كلمة المرور</label><input id="admin-password" type="password" autocomplete="current-password" required><button class="primary" id="login-btn" disabled>تسجيل الدخول</button></form><p id="auth-msg" role="status" class="notice">جارٍ الاتصال بخدمة الحسابات…</p><button id="logout" hidden>تسجيل الخروج</button><div id="admin-panel" hidden><h3 class="gold">لوحة إدارة البث</h3><form id="broadcast-form" onsubmit="return false"><label for="video-input">معرّف فيديو YouTube</label><input id="video-input" required pattern="[A-Za-z0-9_\-]{11}" maxlength="11" dir="ltr"><label for="live-input">حالة الإعلان</label><select id="live-input" style="width:100%;padding:12px;margin:8px 0;background:#101014;color:white;border:1px solid #777;border-radius:10px"><option value="false">تسجيل سابق / إنهاء الإعلان</option><option value="true">إعلان البث</option></select><button class="primary" id="save-broadcast" disabled>حفظ إعدادات البث</button></form><p id="save-msg" role="status" class="notice"></p><p class="notice">الإعلان لا يبدأ بثاً فعلياً على YouTube. ابدأ البث من مصدره أولاً.</p></div></div><div class="panel"><h3>تثبيت المنصة</h3><button id="install" class="primary" hidden>تثبيت التطبيق</button><p id="installhelp">من قائمة المتصفح اختر إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق إن كان متاحاً.</p></div></section><p class="notice">V3.5 · إدارة البث عبر Firebase — حسابات الجمهور والحوارات الجماعية غير مفعلة بعد.</p></main><nav aria-label="التنقل الرئيسي"><button data-go="home"><span>⌂</span>الرئيسية</button><button data-go="live" aria-current="page"><span>◉</span>البث</button><button data-go="programs"><span>▤</span>البرامج</button><button data-go="news"><span>▧</span>الأخبار</button><button data-go="account"><span>♙</span>حسابي</button></nav><script>
 // لتحديث الفيديو لجميع الزوار: عدّل المعرف التالي واحفظ الملف في GitHub.
 const broadcast = { videoId: 'mqXdeQJDkJk', mode: 'replay' }; // replay أو scheduled أو live (تأكيد يدوي)
 const player=document.getElementById('broadcast-player');
@@ -29,11 +29,33 @@ function unavailable(){status.textContent='● حالة البث غير مؤكد
 try {
  const {initializeApp} = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js');
  const {getFirestore,doc,onSnapshot,setDoc} = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js');
- const {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js');
+ const {initializeAuth,inMemoryPersistence,onAuthStateChanged,signInWithEmailAndPassword,signOut} = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js');
  const app = initializeApp({apiKey:'AIzaSyA2N6FfxsCQdqrtxhfDYravWxaxecxFqPI',authDomain:'nuqtat-nizam.firebaseapp.com',projectId:'nuqtat-nizam',storageBucket:'nuqtat-nizam.firebasestorage.app',messagingSenderId:'872715181154',appId:'1:872715181154:web:541aaad32469624fd6853b'});
+ const el=id=>document.getElementById(id);
+ const auth=initializeAuth(app,{persistence:inMemoryPersistence});
+ const msg=el('auth-msg');
+ const errorCode=e=>e?.code || e?.name || 'unknown';
+ let busy=false;
+ function sync(user){
+  const allowed=!!user && user.email?.toLowerCase()==='mhmdnash19@gmail.com';
+  el('admin-login').hidden=!!user;
+  el('logout').hidden=!user;
+  el('admin-panel').hidden=!allowed;
+  el('login-btn').disabled=busy;
+  el('save-broadcast').disabled=!allowed;
+  msg.textContent=allowed?'تم تسجيل الدخول. صلاحية الحفظ يتحقق منها الخادم.':user?'هذا الحساب ليس حساب الإدارة.':'خدمة الحسابات جاهزة. أدخل بيانات المدير.';
+ }
+ onAuthStateChanged(auth,sync,e=>{msg.textContent='خطأ المصادقة: '+errorCode(e);});
+ el('admin-login').onsubmit=async e=>{
+  e.preventDefault(); if(busy)return; busy=true; el('login-btn').disabled=true;
+  msg.textContent='جارٍ تسجيل الدخول…';
+  try{await signInWithEmailAndPassword(auth,el('admin-email').value.trim(),el('admin-password').value); sync(auth.currentUser);}
+  catch(e){msg.textContent='تعذر تسجيل الدخول: '+errorCode(e);}
+  finally{busy=false;el('admin-password').value='';el('login-btn').disabled=false;}
+ };
+ el('logout').onclick=async()=>{try{await signOut(auth);}catch(e){msg.textContent='تعذر الخروج: '+errorCode(e);}};
  const liveDoc=doc(getFirestore(app),'settings','live');
  let latest=null, dirty=false;
- const el=id=>document.getElementById(id);
  function fillForm(){if(latest){el('video-input').value=latest.videoId;el('live-input').value=String(latest.isLive);}}
  el('broadcast-form').addEventListener('input',()=>{dirty=true;});
  onSnapshot(liveDoc,{includeMetadataChanges:true},snap=>{
@@ -47,5 +69,15 @@ try {
   status.textContent=d.isLive?'● بث معلن':'● تسجيل سابق';
   note.textContent=d.isLive?'حالة بث يحددها مدير المنصة؛ تحقق من المشغل.':'لا يوجد بث مباشر معلن حالياً.';
  },unavailable);
-} catch(e){unavailable();}
+ el('broadcast-form').onsubmit=async e=>{
+  e.preventDefault(); const out=el('save-msg');
+  if(auth.currentUser?.email?.toLowerCase()!=='mhmdnash19@gmail.com')return;
+  const videoId=el('video-input').value.trim();
+  if(!/^[A-Za-z0-9_-]{11}$/.test(videoId)){out.textContent='معرّف الفيديو غير صالح.';return;}
+  el('save-broadcast').disabled=true;out.textContent='جارٍ الحفظ…';
+  try{await setDoc(liveDoc,{videoId,isLive:el('live-input').value==='true'},{merge:true});dirty=false;out.textContent='تم تأكيد الحفظ من الخادم.';}
+  catch(e){out.textContent='تعذر الحفظ: '+errorCode(e);}
+  finally{el('save-broadcast').disabled=!auth.currentUser;}
+ };
+} catch(e){unavailable();document.getElementById('auth-msg').textContent='خطأ التهيئة: '+(e?.code || e?.message || e?.name || 'unknown');}
 </script></body></html>
