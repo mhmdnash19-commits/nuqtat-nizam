@@ -5,7 +5,7 @@
 <section id="home" hidden><div class="panel hero"><h2>مساحة للحوار… ومسار نحو الحقيقة</h2><p>منصة حوارية متعددة الموضوعات تعنى بالإنسان وقضاياه.</p><button class="primary" data-go="live">انتقل إلى البث</button></div><h3>أقسام المنصة</h3><div class="grid" id="categories"></div></section>
 <section id="programs" hidden><h2>البرامج والحوارات</h2><div id="filters" class="row"></div><div id="programlist"></div></section>
 <section id="news" hidden><h2>الأخبار والمقالات</h2><div class="panel"><h3>مرحباً بكم في نقطة نظام</h3><p>هذه مساحة مخصصة للمحتوى التحريري القادم. لا توجد أخبار منشورة من خادم بعد.</p></div></section>
-<section id="account" hidden><h2>حسابي</h2><div class="panel"><h3>انضم إلى مجتمعنا</h3><p>تسجيل الدخول بالبريد والهاتف وGoogle وApple مخطط له في المرحلة التالية. لا تدخل بيانات شخصية هنا.</p></div><div class="panel"><h3>تثبيت المنصة</h3><button id="install" class="primary" hidden>تثبيت التطبيق</button><p id="installhelp">من قائمة المتصفح اختر إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق إن كان متاحاً.</p></div></section><p class="notice">V3.1 · مشغل YouTube متصل برابط الفيديو المحدد — الحسابات والحوارات الجماعية غير مفعلة بعد.</p></main><nav aria-label="التنقل الرئيسي"><button data-go="home"><span>⌂</span>الرئيسية</button><button data-go="live" aria-current="page"><span>◉</span>البث</button><button data-go="programs"><span>▤</span>البرامج</button><button data-go="news"><span>▧</span>الأخبار</button><button data-go="account"><span>♙</span>حسابي</button></nav><script>
+<section id="account" hidden><h2>حسابي</h2><div class="panel"><h3>انضم إلى مجتمعنا</h3><p>تسجيل الدخول بالبريد والهاتف وGoogle وApple مخطط له في المرحلة التالية. لا تدخل بيانات شخصية هنا.</p></div><div class="panel"><h3>تثبيت المنصة</h3><button id="install" class="primary" hidden>تثبيت التطبيق</button><p id="installhelp">من قائمة المتصفح اختر إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق إن كان متاحاً.</p></div></section><p class="notice">V3.2 · إعدادات مشغل YouTube عبر Firebase — الحسابات والحوارات الجماعية غير مفعلة بعد.</p></main><nav aria-label="التنقل الرئيسي"><button data-go="home"><span>⌂</span>الرئيسية</button><button data-go="live" aria-current="page"><span>◉</span>البث</button><button data-go="programs"><span>▤</span>البرامج</button><button data-go="news"><span>▧</span>الأخبار</button><button data-go="account"><span>♙</span>حسابي</button></nav><script>
 // لتحديث الفيديو لجميع الزوار: عدّل المعرف التالي واحفظ الملف في GitHub.
 const broadcast = { videoId: 'mqXdeQJDkJk', mode: 'replay' }; // replay أو scheduled أو live (تأكيد يدوي)
 const player=document.getElementById('broadcast-player');
@@ -18,4 +18,26 @@ if(/^[A-Za-z0-9_-]{11}$/.test(broadcast.videoId)){
  const label=labels[broadcast.mode]||labels.replay;statusLabel.textContent=label[0];document.getElementById('broadcast-note').textContent=label[1];
 }
 const cats=['سياسة','ثقافة وفكر','دين وتاريخ','مجتمع','صحة'];function go(id){document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.go===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0)}document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));function render(c){const p=document.getElementById('programlist');p.replaceChildren();(c?[c]:cats).forEach(x=>{const d=document.createElement('div');d.className='panel';const h=document.createElement('h3');h.textContent=x;const t=document.createElement('p');t.textContent='قسم مقترح — لم تُجدول برامج بعد.';d.append(h,t);p.append(d)})}cats.forEach(c=>{for(const id of ['categories','filters']){const b=document.createElement('button');b.textContent=c;b.onclick=()=>{go('programs');render(c)};document.getElementById(id).append(b)}});const all=document.createElement('button');all.textContent='الكل';all.onclick=()=>render();document.getElementById('filters').prepend(all);render();document.getElementById('join').onclick=()=>document.getElementById('joinmsg').textContent='طلبات المشاركة غير مفعلة حتى ربط الحسابات والاستوديو.';document.getElementById('share').onclick=async()=>{try{if(navigator.share)await navigator.share({title:'نقطة نظام',url:location.href});else{await navigator.clipboard.writeText(location.href);document.getElementById('joinmsg').textContent='تم نسخ الرابط'}}catch(e){if(e.name!=='AbortError')document.getElementById('joinmsg').textContent='يمكنك نسخ الرابط من شريط المتصفح.'}};document.getElementById('commentform').onsubmit=e=>{e.preventDefault();const input=document.getElementById('comment');if(!input.value.trim())return;const d=document.createElement('div');d.className='comment';d.textContent=input.value.trim();document.getElementById('comments').prepend(d);input.value=''};let promptEvent;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;document.getElementById('install').hidden=false});document.getElementById('install').onclick=async()=>{if(promptEvent){await promptEvent.prompt();promptEvent=null;document.getElementById('install').hidden=true}};if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+<script type="module">
+const status = document.getElementById('broadcast-status');
+const note = document.getElementById('broadcast-note');
+const player = document.getElementById('broadcast-player');
+const link = document.getElementById('broadcast-link');
+function unavailable(){status.textContent='● حالة البث غير مؤكدة';note.textContent='تعذر تأكيد إعدادات البث من الخادم. قد يظهر التسجيل السابق.';}
+try {
+ const {initializeApp} = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js');
+ const {getFirestore,doc,onSnapshot} = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js');
+ const app = initializeApp({apiKey:'AIzaSyA2N6FfxsCQdqrtxhfDYravWxaxecxFqPI',authDomain:'nuqtat-nizam.firebaseapp.com',projectId:'nuqtat-nizam',storageBucket:'nuqtat-nizam.firebasestorage.app',messagingSenderId:'872715181154',appId:'1:872715181154:web:541aaad32469624fd6853b'});
+ onSnapshot(doc(getFirestore(app),'settings','live'),{includeMetadataChanges:true},snap=>{
+  const d=snap.data();
+  if(!d || typeof d.videoId!=='string' || !/^[A-Za-z0-9_-]{11}$/.test(d.videoId) || typeof d.isLive!=='boolean'){unavailable();return;}
+  const url='https://www.youtube.com/embed/'+d.videoId;
+  if(player.getAttribute('src')!==url)player.src=url;
+  link.href='https://www.youtube.com/watch?v='+d.videoId;
+  if(snap.metadata.fromCache){unavailable();return;}
+  status.textContent=d.isLive?'● بث معلن':'● تسجيل سابق';
+  note.textContent=d.isLive?'حالة بث يحددها مدير المنصة؛ تحقق من المشغل.':'لا يوجد بث مباشر معلن حالياً.';
+ },unavailable);
+} catch(e){unavailable();}
 </script></body></html>
