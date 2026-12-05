@@ -5,7 +5,7 @@
 <section id="home" hidden><div class="panel hero"><h2>مساحة للحوار… ومسار نحو الحقيقة</h2><p>منصة حوارية متعددة الموضوعات تعنى بالإنسان وقضاياه.</p><button class="primary" data-go="live">انتقل إلى البث</button></div><h3>أقسام المنصة</h3><div class="grid" id="categories"></div></section>
 <section id="programs" hidden><h2>البرامج والحوارات</h2><div id="filters" class="row"></div><div id="programlist"></div></section>
 <section id="news" hidden><h2>الأخبار والمقالات</h2><div class="panel"><h3>مرحباً بكم في نقطة نظام</h3><p>هذه مساحة مخصصة للمحتوى التحريري القادم. لا توجد أخبار منشورة من خادم بعد.</p></div></section>
-<section id="account" hidden><h2>حسابي</h2><div class="panel"><h3>انضم إلى مجتمعنا</h3><p>تسجيل دخول الإدارة بالبريد الإلكتروني وكلمة المرور.</p><form id="admin-login" onsubmit="return false"><label for="admin-email">البريد الإلكتروني</label><input id="admin-email" type="email" autocomplete="username" required><label for="admin-password">كلمة المرور</label><input id="admin-password" type="password" autocomplete="current-password" required><button class="primary" id="login-btn" disabled>تسجيل الدخول</button></form><p id="auth-msg" role="status" class="notice">جارٍ الاتصال بخدمة الحسابات…</p><button id="logout" hidden>تسجيل الخروج</button><div id="admin-panel" hidden><h3 class="gold">لوحة إدارة البث</h3><form id="broadcast-form" onsubmit="return false"><label for="video-input">معرّف فيديو YouTube</label><input id="video-input" required pattern="[A-Za-z0-9_\-]{11}" maxlength="11" dir="ltr"><label for="live-input">حالة الإعلان</label><select id="live-input" style="width:100%;padding:12px;margin:8px 0;background:#101014;color:white;border:1px solid #777;border-radius:10px"><option value="false">تسجيل سابق / إنهاء الإعلان</option><option value="true">إعلان البث</option></select><button class="primary" id="save-broadcast" disabled>حفظ إعدادات البث</button></form><p id="save-msg" role="status" class="notice"></p><p class="notice">الإعلان لا يبدأ بثاً فعلياً على YouTube. ابدأ البث من مصدره أولاً.</p></div></div><div class="panel" id="local-studio" hidden><h3 class="gold">استوديو نقطة نظام المستقل</h3><p class="notice">معاينة محلية خاصة على هاتفك — لا يتم إرسال الصوت أو الصورة إلى الجمهور.</p><video id="studio-preview" class="player" autoplay muted playsinline style="object-fit:contain"></video><p id="studio-status" role="status">الكاميرا والميكروفون متوقفان.</p><div class="row"><button type="button" class="primary" id="studio-start">تشغيل الكاميرا والميكروفون</button><button type="button" id="studio-stop" disabled>إيقاف المعاينة</button><button type="button" id="studio-mic" disabled>كتم الميكروفون</button><button type="button" id="studio-cam" disabled>إيقاف الكاميرا</button><button type="button" id="studio-flip" disabled>تبديل الكاميرا</button></div><h3>المذيع + 12 ضيفاً</h3><p class="notice">أماكن الضيوف تخطيطية فقط. الاتصال بالضيوف والبث للجمهور يتطلبان خادم البث في المرحلة التالية.</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px" id="studio-guests"></div></div><div class="panel"><h3>تثبيت المنصة</h3><button id="install" class="primary" hidden>تثبيت التطبيق</button><p id="installhelp">من قائمة المتصفح اختر إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق إن كان متاحاً.</p></div></section><p class="notice">V4.1.1 · الاستوديو المحلي وإدارة البث عبر Firebase — حسابات الجمهور والحوارات الجماعية غير مفعلة بعد.</p></main><nav aria-label="التنقل الرئيسي"><button data-go="home"><span>⌂</span>الرئيسية</button><button data-go="live" aria-current="page"><span>◉</span>البث</button><button data-go="programs"><span>▤</span>البرامج</button><button data-go="news"><span>▧</span>الأخبار</button><button data-go="account"><span>♙</span>حسابي</button></nav><script>
+<section id="account" hidden><h2>حسابي</h2><div class="panel"><h3>انضم إلى مجتمعنا</h3><p>تسجيل دخول الإدارة بالبريد الإلكتروني وكلمة المرور.</p><form id="admin-login" onsubmit="return false"><label for="admin-email">البريد الإلكتروني</label><input id="admin-email" type="email" autocomplete="username" required><label for="admin-password">كلمة المرور</label><input id="admin-password" type="password" autocomplete="current-password" required><button class="primary" id="login-btn" disabled>تسجيل الدخول</button></form><p id="auth-msg" role="status" class="notice">جارٍ الاتصال بخدمة الحسابات…</p><button id="logout" hidden>تسجيل الخروج</button><div id="admin-panel" hidden><h3 class="gold">لوحة إدارة البث</h3><form id="broadcast-form" onsubmit="return false"><label for="video-input">معرّف فيديو YouTube</label><input id="video-input" required pattern="[A-Za-z0-9_\-]{11}" maxlength="11" dir="ltr"><label for="live-input">حالة الإعلان</label><select id="live-input" style="width:100%;padding:12px;margin:8px 0;background:#101014;color:white;border:1px solid #777;border-radius:10px"><option value="false">تسجيل سابق / إنهاء الإعلان</option><option value="true">إعلان البث</option></select><button class="primary" id="save-broadcast" disabled>حفظ إعدادات البث</button></form><p id="save-msg" role="status" class="notice"></p><p class="notice">الإعلان لا يبدأ بثاً فعلياً على YouTube. ابدأ البث من مصدره أولاً.</p></div></div><div class="panel" id="local-studio" hidden><h3 class="gold">استوديو نقطة نظام المستقل</h3><p class="notice">معاينة محلية خاصة على هاتفك — لا يتم إرسال الصوت أو الصورة إلى الجمهور.</p><video id="studio-preview" class="player" autoplay muted playsinline style="object-fit:contain"></video><p id="studio-status" role="status">الكاميرا والميكروفون متوقفان.</p><div class="row"><button type="button" class="primary" id="studio-start">تشغيل الكاميرا والميكروفون</button><button type="button" id="studio-stop" disabled>إيقاف المعاينة</button><button type="button" id="studio-mic" disabled>كتم الميكروفون</button><button type="button" id="studio-cam" disabled>إيقاف الكاميرا</button><button type="button" id="studio-flip" disabled>تبديل الكاميرا</button></div><h3>المذيع + 12 ضيفاً</h3><p class="notice">أماكن الضيوف تخطيطية فقط. مشاركة الضيوف والبث للجمهور غير مفعّلين بعد.</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px" id="studio-guests"></div></div><div class="panel"><h3>تثبيت المنصة</h3><button id="install" class="primary" hidden>تثبيت التطبيق</button><p id="installhelp">من قائمة المتصفح اختر إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق إن كان متاحاً.</p></div></section><p class="notice">V4.2 · اختبار اتصال المدير باستوديو LiveKit وإدارة البث عبر Firebase — حسابات الجمهور والحوارات الجماعية غير مفعلة بعد.</p></main><nav aria-label="التنقل الرئيسي"><button data-go="home"><span>⌂</span>الرئيسية</button><button data-go="live" aria-current="page"><span>◉</span>البث</button><button data-go="programs"><span>▤</span>البرامج</button><button data-go="news"><span>▧</span>الأخبار</button><button data-go="account"><span>♙</span>حسابي</button></nav><script>
 // لتحديث الفيديو لجميع الزوار: عدّل المعرف التالي واحفظ الملف في GitHub.
 const broadcast = { videoId: 'mqXdeQJDkJk', mode: 'replay' }; // replay أو scheduled أو live (تأكيد يدوي)
 const player=document.getElementById('broadcast-player');
@@ -23,17 +23,18 @@ const cats=['سياسة','ثقافة وفكر','دين وتاريخ','مجتمع
 
 const studio = (() => {
  const el=id=>document.getElementById(id), panel=el('local-studio'), video=el('studio-preview');
+ let locked=false;
  let allowed=false, stream=null, generation=0, pending=false, facing='user';
  const say=t=>el('studio-status').textContent=t;
  function controls(){
-  el('studio-start').disabled=!allowed||pending||!!stream;
+  el('studio-start').disabled=!allowed||locked||pending||!!stream;
   el('studio-stop').disabled=!stream&&!pending;
   for(const id of ['studio-mic','studio-cam','studio-flip'])el(id).disabled=!stream||pending;
   el('studio-mic').textContent=stream?.getAudioTracks()[0]?.enabled===false?'تشغيل الميكروفون':'كتم الميكروفون';
   el('studio-cam').textContent=stream?.getVideoTracks()[0]?.enabled===false?'تشغيل الكاميرا':'إيقاف الكاميرا';
  }
  function stop(){generation++;pending=false;stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;say('الكاميرا والميكروفون متوقفان.');controls();}
- function visible(){return allowed&&!el('account').hidden&&!document.hidden;}
+ function visible(){return allowed&&!locked&&!el('account').hidden&&!document.hidden;}
  async function start(next=facing){
   if(!visible()||pending)return;
   stop(); const token=++generation; pending=true;controls();say('بانتظار إذن الكاميرا والميكروفون…');
@@ -54,7 +55,7 @@ const studio = (() => {
  for(let i=1;i<=12;i++){const d=document.createElement('div');d.style.cssText='padding:12px 4px;text-align:center;border:1px solid #514b42;border-radius:10px';d.textContent='ضيف '+i+' · غير متصل';el('studio-guests').append(d);}
  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.go!=='account')stop();}));
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});window.addEventListener('pagehide',stop);
- controls();return {setAllowed(value){allowed=value;panel.hidden=!value;if(!value)stop();controls();}};
+ controls();return {setLocked(value){locked=value;if(value)stop();controls();},setAllowed(value){allowed=value;panel.hidden=!value;if(!value)stop();controls();}};
 })();
 
 </script>
@@ -120,4 +121,68 @@ try {
   finally{el('save-broadcast').disabled=!auth.currentUser;}
  };
 } catch(e){unavailable();document.getElementById('auth-msg').textContent='خطأ التهيئة: '+(e?.code || e?.message || e?.name || 'unknown');}
-</script></body></html>
+</script>
+<script type="module">
+const el = id => document.getElementById(id);
+const panel = el('local-studio');
+const box = document.createElement('div');
+box.className = 'panel';
+box.innerHTML = `<h3 class="gold">الاتصال باستوديو LiveKit</h3>
+<p class="notice">اختبار خاص بالمدير: عند الاتصال يتم إرسال الصوت والصورة إلى خادم LiveKit، وليس إلى جمهور المنصة.</p>
+<p id="lk-status" role="status">غير متصل</p>
+<video id="lk-preview" class="player" autoplay muted playsinline></video>
+<div class="row"><button class="primary" id="lk-connect">اتصال بالاستوديو</button><button id="lk-disconnect" disabled>إنهاء الاتصال</button><button id="lk-mic" disabled>الميكروفون</button><button id="lk-camera" disabled>الكاميرا</button></div>`;
+panel.append(box);
+let room=null, generation=0, busy=false;
+const say=t=>el('lk-status').textContent=t;
+function controls(){
+ el('lk-connect').disabled=busy||!!room;
+ el('lk-disconnect').disabled=!room&&!busy;
+ el('lk-mic').disabled=busy||!room;
+ el('lk-camera').disabled=busy||!room;
+}
+async function stop(message='تم إنهاء الاتصال'){
+ generation++; const old=room; room=null; busy=true; controls();
+ try { if(old) await old.disconnect(); } catch { message='تعذر تأكيد إنهاء الاتصال بالخادم'; }
+ el('lk-preview').srcObject=null; busy=false; studio.setLocked(false); controls(); say(message);
+}
+function visible(){return !panel.hidden&&!el('account').hidden&&!document.hidden;}
+el('lk-connect').onclick=async()=>{
+ if(busy||room||!visible())return;
+ const attempt=++generation; busy=true; studio.setLocked(true); controls(); say('جارٍ الاتصال بالخادم…');
+ let current;
+ const check=()=>{if(attempt!==generation||!visible())throw new Error('تم إلغاء الاتصال');};
+ try {
+  const {getAuth}=await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js');
+  check(); const user=getAuth().currentUser;
+  if(!user)throw new Error('سجل دخول المدير أولاً');
+  const token=await user.getIdToken(); check();
+  const response=await fetch('https://nuqtat-nizam-token.mhmdnash19.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if(typeof data.serverUrl!=='string'||!data.serverUrl.startsWith('wss://')||typeof data.participantToken!=='string')throw new Error('استجابة الخادم غير صالحة');
+  const {Room,RoomEvent,Track}=await import('https://cdn.jsdelivr.net/npm/livekit-client@2/+esm');
+  check(); current=new Room(); room=current;
+  current.on(RoomEvent.Disconnected,()=>{if(room===current){void stop('انقطع الاتصال');}});
+  await current.connect(data.serverUrl,data.participantToken); check();
+  await current.localParticipant.setCameraEnabled(true); check();
+  await current.localParticipant.setMicrophoneEnabled(true); check();
+  current.localParticipant.getTrackPublication(Track.Source.Camera)?.track?.attach(el('lk-preview'));
+  busy=false; controls(); say('متصل بالاستوديو — تم طلب نشر الصوت والصورة');
+ }catch(e){
+  if(attempt!==generation){if(current)try{await current.disconnect();}catch{} return;}
+  await stop('تعذر الاتصال: '+(e.message||e.name));
+ }
+};
+el('lk-disconnect').onclick=()=>stop();
+for(const [id,kind] of [['lk-mic','Microphone'],['lk-camera','Camera']]){
+ el(id).onclick=async()=>{const current=room;if(!current||busy)return;const p=current.localParticipant;try{await p['set'+kind+'Enabled'](!p['is'+kind+'Enabled']);if(room===current)say((kind==='Camera'?'الكاميرا':'الميكروفون')+(p['is'+kind+'Enabled']?' يعمل':' متوقف'));}catch(e){if(room===current)say('تعذر التحكم: '+e.message);}};
+}
+function stopIfActive(){if(room||busy)void stop();}
+el('logout').addEventListener('click',stopIfActive);
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.go!=='account')stopIfActive();}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopIfActive();});
+window.addEventListener('pagehide',stopIfActive);
+new MutationObserver(()=>{if(panel.hidden)stopIfActive();}).observe(panel,{attributes:true,attributeFilter:['hidden']});
+</script>
+</body></html>
